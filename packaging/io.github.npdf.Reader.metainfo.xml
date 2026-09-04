@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.npdf.Reader</id>
+  <name>npdf</name>
+  <summary>A focused, lightweight PDF and EPUB reader</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <developer id="io.github.npdf">
+    <name>npdf contributors</name>
+  </developer>
+  <description>
+    <p>
+      npdf is a native document reader built around MuPDF and Qt Widgets. It
+      offers tabs, full-document search, outlines, page links, a recent-books
+      library, single-instance command-line opening, and session restoration.
+    </p>
+    <p>
+      Rendering is performed by one shared worker and cached within fixed
+      memory limits. npdf does not embed a browser engine or database.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.npdf.Reader.desktop</launchable>
+  <url type="homepage">https://github.com/npdf-reader/npdf</url>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <mediatype>application/pdf</mediatype>
+    <mediatype>application/epub+zip</mediatype>
+  </provides>
+  <categories>
+    <category>Office</category>
+    <category>Viewer</category>
+  </categories>
+  <releases>
+    <release version="0.1.0" date="2026-09-02"/>
+  </releases>
+</component>

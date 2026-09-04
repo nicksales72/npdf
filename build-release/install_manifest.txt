@@ -1,0 +1,6 @@
+/tmp/opencode/lithe-install-final/bin/lithe
+/tmp/opencode/lithe-install-final/share/applications/io.github.lithe.Reader.desktop
+/tmp/opencode/lithe-install-final/share/icons/hicolor/scalable/apps/io.github.lithe.Reader.svg
+/tmp/opencode/lithe-install-final/share/metainfo/io.github.lithe.Reader.metainfo.xml
+/tmp/opencode/lithe-install-final/share/doc/lithe/README.md
+/tmp/opencode/lithe-install-final/share/doc/lithe/LICENSE

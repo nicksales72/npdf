@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=npdf
+GenericName=Document Reader
+Comment=Read PDF and EPUB documents without the weight
+Exec=npdf %U
+Icon=io.github.npdf.Reader
+Terminal=false
+StartupNotify=true
+StartupWMClass=npdf
+Categories=Office;Viewer;
+MimeType=application/pdf;application/epub+zip;
+Keywords=PDF;EPUB;reader;viewer;book;
+SingleMainWindow=true
