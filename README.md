@@ -32,6 +32,15 @@ Run without installing:
 ./build/npdf first.pdf second.epub
 ```
 
+The build directory must be writable by your user. If the source tree is in a
+read-only location such as `/opt`, place the build directory elsewhere:
+
+```sh
+cmake -S /opt/npdf -B "$HOME/.cache/npdf-build" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$HOME/.cache/npdf-build" --parallel
+sudo cmake --install "$HOME/.cache/npdf-build"
+```
+
 ## Shortcuts
 
 | Shortcut | Action |

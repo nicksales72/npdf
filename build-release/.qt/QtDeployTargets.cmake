@@ -1,6 +1,0 @@
-set(__QT_DEPLOY_TARGET_npdf_FILE /home/raskolnikov/Programming/pdf-viewer/build-release/npdf)
-set(__QT_DEPLOY_TARGET_npdf_TYPE EXECUTABLE)
-set(__QT_DEPLOY_TARGET_document_engine_test_FILE /home/raskolnikov/Programming/pdf-viewer/build-release/document_engine_test)
-set(__QT_DEPLOY_TARGET_document_engine_test_TYPE EXECUTABLE)
-set(__QT_DEPLOY_TARGET_application_integration_test_FILE /home/raskolnikov/Programming/pdf-viewer/build-release/application_integration_test)
-set(__QT_DEPLOY_TARGET_application_integration_test_TYPE EXECUTABLE)

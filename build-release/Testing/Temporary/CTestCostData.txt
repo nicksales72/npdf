@@ -1,4 +1,0 @@
-starts_and_reports_version 9 0.00341658
-document_engine 9 0.00328587
-application_integration 4 0.579328
----
