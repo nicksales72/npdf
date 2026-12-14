@@ -70,11 +70,6 @@ QThreadPool &searchThreadPool()
     return pool;
 }
 
-QColor canvasColor()
-{
-    return QColor(QStringLiteral("#151817"));
-}
-
 } // namespace
 
 DocumentView::DocumentView(std::shared_ptr<MuDocument> document,
@@ -453,7 +448,7 @@ qreal DocumentView::renderScaleForPage(int page) const
 void DocumentView::paintEvent(QPaintEvent *)
 {
     QPainter painter(viewport());
-    painter.fillRect(viewport()->rect(), canvasColor());
+    painter.fillRect(viewport()->rect(), palette().window());
     painter.setRenderHint(QPainter::SmoothPixmapTransform, true);
 
     const QVector<int> pages = visiblePages(false);
@@ -471,8 +466,8 @@ void DocumentView::paintEvent(QPaintEvent *)
             painter.drawImage(pageRect, cached->image);
         } else if (cached != cache_.end()) {
             cached->touched = ++cacheClock_;
-            painter.fillRect(pageRect, QColor(QStringLiteral("#eee9df")));
-            painter.setPen(QColor(QStringLiteral("#9b4b35")));
+            painter.fillRect(pageRect, palette().button());
+            painter.setPen(QColor(QStringLiteral("#ff7eb6")));
             const QString message = cached->error.isEmpty()
                 ? QStringLiteral("Could not render page %1").arg(page + 1)
                 : QStringLiteral("Could not render page %1\n%2")
@@ -481,8 +476,8 @@ void DocumentView::paintEvent(QPaintEvent *)
             painter.drawText(pageRect.adjusted(28.0, 28.0, -28.0, -28.0),
                              Qt::AlignCenter | Qt::TextWordWrap, message);
         } else {
-            painter.fillRect(pageRect, QColor(QStringLiteral("#f2f0e9")));
-            painter.setPen(QColor(QStringLiteral("#8c8d87")));
+            painter.fillRect(pageRect, palette().button());
+            painter.setPen(palette().color(QPalette::PlaceholderText));
             painter.drawText(pageRect, Qt::AlignCenter,
                              QStringLiteral("Rendering page %1").arg(page + 1));
         }
@@ -494,11 +489,11 @@ void DocumentView::paintEvent(QPaintEvent *)
             }
             const bool current = hitIndex == currentSearchHit_;
             painter.setPen(current
-                ? QPen(QColor(QStringLiteral("#d5653d")), 1.5)
+                ? QPen(QColor(QStringLiteral("#ee5396")), 1.5)
                 : Qt::NoPen);
             painter.setBrush(current
-                ? QColor(213, 101, 61, 105)
-                : QColor(232, 190, 72, 90));
+                ? QColor(255, 126, 182, 115)
+                : QColor(61, 219, 217, 90));
             for (const QRectF &hitRect : searchHits_.at(hitIndex).rects) {
                 const QRectF documentRect = pageSpaceToDocument(page, hitRect);
                 painter.drawRoundedRect(

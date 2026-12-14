@@ -27,7 +27,7 @@ public:
 private:
     void filter(const QString &text);
     void showContextMenu(const QPoint &position);
-    static QPixmap placeholderCover(const QString &title, bool missing);
+    QPixmap placeholderCover(const QString &title, bool missing) const;
 
     QLineEdit *filterEdit_ = nullptr;
     QListWidget *grid_ = nullptr;

@@ -14,6 +14,7 @@
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QPainter>
+#include <QPalette>
 #include <QPixmap>
 #include <QStandardPaths>
 #include <QTimer>
@@ -146,6 +147,33 @@ QStringList normalizeArguments(const QStringList &arguments)
     return result;
 }
 
+QPalette readerPalette()
+{
+    const QColor canvas(QStringLiteral("#161616"));
+    const QColor surface(QStringLiteral("#262626"));
+    const QColor text(QStringLiteral("#f2f4f8"));
+    const QColor muted(QStringLiteral("#a8a8a8"));
+    const QColor cyan(QStringLiteral("#3ddbd9"));
+    QPalette palette(surface);
+    palette.setColor(QPalette::Window, canvas);
+    palette.setColor(QPalette::Base, canvas);
+    palette.setColor(QPalette::AlternateBase, surface);
+    palette.setColor(QPalette::ToolTipBase, surface);
+    palette.setColor(QPalette::ToolTipText, text);
+    palette.setColor(QPalette::WindowText, text);
+    palette.setColor(QPalette::Text, text);
+    palette.setColor(QPalette::ButtonText, text);
+    palette.setColor(QPalette::PlaceholderText, muted);
+    palette.setColor(QPalette::Highlight, cyan);
+    palette.setColor(QPalette::HighlightedText, canvas);
+    palette.setColor(QPalette::Link, cyan);
+    palette.setColor(QPalette::LinkVisited, QColor(QStringLiteral("#be95ff")));
+    for (const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) {
+        palette.setColor(QPalette::Disabled, role, muted);
+    }
+    return palette;
+}
+
 QIcon applicationIcon()
 {
     QPixmap pixmap(64, 64);
@@ -153,11 +181,11 @@ QIcon applicationIcon()
     QPainter painter(&pixmap);
     painter.setRenderHint(QPainter::Antialiasing, true);
     painter.setPen(Qt::NoPen);
-    painter.setBrush(QColor(QStringLiteral("#202422")));
+    painter.setBrush(QColor(QStringLiteral("#262626")));
     painter.drawRoundedRect(QRectF(3.0, 3.0, 58.0, 58.0), 13.0, 13.0);
-    painter.setBrush(QColor(QStringLiteral("#f4f1e9")));
+    painter.setBrush(QColor(QStringLiteral("#dde1e6")));
     painter.drawRoundedRect(QRectF(17.0, 12.0, 31.0, 40.0), 3.0, 3.0);
-    painter.setBrush(QColor(QStringLiteral("#d5653d")));
+    painter.setBrush(QColor(QStringLiteral("#ff7eb6")));
     painter.drawRect(QRectF(17.0, 12.0, 7.0, 40.0));
     painter.end();
     return QIcon(pixmap);
@@ -175,6 +203,7 @@ int main(int argc, char *argv[])
     QApplication::setDesktopFileName(QStringLiteral("io.github.npdf.Reader"));
     QApplication::setWindowIcon(applicationIcon());
     QApplication::setStyle(QStringLiteral("Fusion"));
+    QApplication::setPalette(readerPalette());
 
     QCommandLineParser parser;
     parser.setApplicationDescription(

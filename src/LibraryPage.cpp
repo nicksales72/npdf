@@ -121,7 +121,7 @@ void LibraryPage::setEntries(const QVector<LibraryEntry> &entries,
             ? QStringLiteral("Missing: %1").arg(entry.path)
             : entry.path);
         if (missing) {
-            item->setForeground(QColor(QStringLiteral("#777b78")));
+            item->setForeground(palette().placeholderText());
         }
     }
     if (entries.isEmpty()) {
@@ -170,23 +170,22 @@ void LibraryPage::showContextMenu(const QPoint &position)
     }
 }
 
-QPixmap LibraryPage::placeholderCover(const QString &title, bool missing)
+QPixmap LibraryPage::placeholderCover(const QString &title, bool missing) const
 {
     QPixmap cover(296, 410);
-    cover.fill(QColor(QStringLiteral("#e9e4d8")));
+    cover.fill(palette().color(QPalette::Button));
     QPainter painter(&cover);
     painter.setRenderHint(QPainter::Antialiasing, true);
     painter.fillRect(QRect(0, 0, 18, cover.height()),
-                     missing ? QColor(QStringLiteral("#777b78"))
-                             : QColor(QStringLiteral("#d5653d")));
-    painter.setPen(QColor(QStringLiteral("#242826")));
+                     missing ? palette().placeholderText() : palette().highlight());
+    painter.setPen(palette().color(QPalette::Text));
     QFont titleFont = painter.font();
     titleFont.setBold(true);
     titleFont.setPixelSize(24);
     painter.setFont(titleFont);
     painter.drawText(QRect(42, 48, 218, 220),
                      Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap, title);
-    painter.setPen(QColor(QStringLiteral("#70736f")));
+    painter.setPen(palette().color(QPalette::PlaceholderText));
     QFont labelFont = painter.font();
     labelFont.setBold(true);
     labelFont.setPixelSize(13);
