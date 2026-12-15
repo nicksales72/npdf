@@ -88,3 +88,8 @@ cmake -S . -B build -DBUILD_TESTING=ON
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
+
+## Screenshots
+
+![Home Page](/assets/home.png)
+![Read Page](/assets/read.png)
