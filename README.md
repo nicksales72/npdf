@@ -2,6 +2,28 @@
 
 A pdf and epub reader like no other.
 
+## NixOS
+
+From the repository root, build and run `npdf` without adding it to a profile:
+
+```sh
+nix-build
+./result/bin/npdf document.pdf
+```
+
+To install it declaratively, add the package to `environment.systemPackages`
+in `configuration.nix`. This example assumes the checkout is in `./npdf`
+beside that file; adjust the path to match yours.
+
+```nix
+environment.systemPackages = [
+  (pkgs.callPackage ./npdf/package.nix { })
+];
+```
+
+Apply the change with your usual NixOS rebuild. The package includes the
+`npdf` command and a desktop launcher.
+
 ## Build
 
 Requires a c++20 compiler, cmake 3.24 or newer, qt 6.4 or newer, and mupdf.
