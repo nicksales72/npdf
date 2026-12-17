@@ -38,6 +38,7 @@ add_executable(npdf
     src/RenderService.h
     src/StateStore.cpp
     src/StateStore.h
+    src/ZoomLimits.h
 )
 
 target_link_libraries(npdf PRIVATE

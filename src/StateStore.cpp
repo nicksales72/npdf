@@ -1,4 +1,5 @@
 #include "StateStore.h"
+#include "ZoomLimits.h"
 
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -123,7 +124,8 @@ SessionState StateStore::loadSession() const
         tab.horizontal = std::clamp(
             object.value(QStringLiteral("horizontal")).toDouble(), 0.0, 1.0);
         tab.zoom = std::clamp(
-            object.value(QStringLiteral("zoom")).toDouble(1.0), 0.2, 5.0);
+            object.value(QStringLiteral("zoom")).toDouble(1.0),
+            kMinimumZoom, kMaximumZoom);
         tab.fitWidth = object.value(QStringLiteral("fitWidth")).toBool(true);
         result.tabs.append(std::move(tab));
     }

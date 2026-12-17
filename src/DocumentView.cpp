@@ -1,4 +1,5 @@
 #include "DocumentView.h"
+#include "ZoomLimits.h"
 
 #include <QCoreApplication>
 #include <QKeyEvent>
@@ -18,8 +19,6 @@
 namespace npdf {
 namespace {
 
-constexpr qreal kMinimumZoom = 0.2;
-constexpr qreal kMaximumZoom = 5.0;
 constexpr qreal kZoomStep = 1.15;
 constexpr qreal kWheelScrollDistance = 72.0;
 constexpr qreal kPageGap = 24.0;
